@@ -1,0 +1,9 @@
+# Each entry becomes a card on the Projects page.
+# Set live: true once the tool is published at its url.
+# Set featured: true to also show it on the home page.
+- title: Taxi budget tracker
+  group: Driver tools
+  summary: A simple tracker that helps Singapore taxi and private hire drivers keep an eye on their budget, built to work on a phone.
+  url: /taxibudget/
+  live: false
+  featured: true

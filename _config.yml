@@ -1,0 +1,29 @@
+# Site settings. Restart `bundle exec jekyll serve` after editing this file.
+title: Sam Onn
+tagline: IT support and end user services in Singapore
+description: Sam Onn is an IT support and end user services professional in Singapore with 10+ years of experience, building practical web tools with AI.
+url: "https://samonn.com"
+baseurl: ""
+
+# Contact details shown in the footer and on the Contact page.
+linkedin: "https://www.linkedin.com/in/samonn/"
+email: ""   # Add your address here once iCloud+ email is set up, e.g. "you@samonn.com"
+
+permalink: /writing/:title/
+markdown: kramdown
+
+plugins:
+  - jekyll-feed
+
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules
