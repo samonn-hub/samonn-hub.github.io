@@ -6,9 +6,9 @@ description: About Sam Onn, an IT support and end user services professional in 
 ---
 <div class="wrap about">
   <aside class="about-side">
-    <figure class="frame">
-      <img src="{{ '/assets/img/avatar.svg' | relative_url }}" alt="Illustrated avatar of Sam Onn" width="400" height="400">
-      <figcaption class="frame-caption">Based in {{ site.data.profile.location }}</figcaption>
+    <figure class="photo-card">
+      <img src="{{ site.data.profile.photo | relative_url }}" alt="{{ site.data.profile.photo_alt }}" width="400" height="400">
+      <figcaption>Based in {{ site.data.profile.location }}</figcaption>
     </figure>
 
     <h2 class="side-title">Biography</h2>
@@ -30,13 +30,13 @@ description: About Sam Onn, an IT support and end user services professional in 
   </aside>
 
   <div class="about-main">
-    <h1 class="page-title">Experience &amp; Track Record</h1>
+    <h1 class="about-title">Experience &amp; Track Record</h1>
     <div class="xp-list">
       {%- for job in site.data.experience %}
       <article class="xp">
         <div class="xp-mark" aria-hidden="true">{{ job.company | slice: 0, 1 }}</div>
         <div>
-          <h2 class="xp-title">{{ job.role }}, {{ job.company }}</h2>
+          <h2 class="xp-title">{{ job.role }} <span aria-hidden="true">&bull;</span> {{ job.company }}</h2>
           <p class="xp-period">{{ job.period }}</p>
           <p class="xp-summary">{{ job.summary }}</p>
         </div>

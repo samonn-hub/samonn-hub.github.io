@@ -25,7 +25,7 @@ description: Sam Onn is an IT support and end user services professional in Sing
     <figure class="frame hero-frame">
       <span class="frame-label">01 // PROFILE</span>
       <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-      <img src="{{ '/assets/img/avatar.svg' | relative_url }}" alt="Illustrated avatar of Sam Onn" width="400" height="400">
+      <img src="{{ site.data.profile.photo | relative_url }}" alt="{{ site.data.profile.photo_alt }}" width="400" height="400">
     </figure>
   </div>
 
@@ -60,63 +60,6 @@ description: Sam Onn is an IT support and end user services professional in Sing
   </div>
 </section>
 {%- endif %}
-
-<section class="section section-panel">
-  <div class="wrap split">
-    <div>
-      <p class="eyebrow">On the Service Desk</p>
-      <h2 class="h2">What a good day looks like</h2>
-      <p>Behind every ticket is someone who needs to get back to work. My job is to fix the problem fast, explain it clearly, and set things up so it doesn't come back.</p>
-      <ul class="checks">
-        <li><strong>End user support.</strong> Desktop and service desk support, with devices managed through Intune, SCCM and VMware AirWatch.</li>
-        <li><strong>IT operations.</strong> Accounts and access in Azure AD and Active Directory, and ITIL-aligned ticket handling in ServiceNow.</li>
-        <li><strong>Network help.</strong> Hands-on support for network teams during outages and firewall upgrades.</li>
-      </ul>
-    </div>
-
-    <div class="queue" data-queue>
-      <div class="queue-head">
-        <span>Service desk queue</span>
-        <span class="queue-count" role="status" aria-live="polite">0 of 4 resolved</span>
-      </div>
-      <div class="queue-bar" aria-hidden="true"><span></span></div>
-      <ul class="queue-list">
-        <li class="ticket">
-          <div class="ticket-main">
-            <span class="ticket-text"><span class="ticket-id">INC0010041</span><span class="ticket-title">Laptop won't connect to office Wi-Fi</span></span>
-            <span class="ticket-side"><span class="chip chip-state" data-state="0">Open</span><button class="mini" type="button" hidden>Start work</button></span>
-          </div>
-          <p class="ticket-fix" hidden>Removed the old network profile and re-joined. Back online in minutes.</p>
-        </li>
-        <li class="ticket">
-          <div class="ticket-main">
-            <span class="ticket-text"><span class="ticket-id">INC0010042</span><span class="ticket-title">Locked out after a password reset</span></span>
-            <span class="ticket-side"><span class="chip chip-state" data-state="0">Open</span><button class="mini" type="button" hidden>Start work</button></span>
-          </div>
-          <p class="ticket-fix" hidden>Cleared the saved old credentials, then signed in with the new password.</p>
-        </li>
-        <li class="ticket">
-          <div class="ticket-main">
-            <span class="ticket-text"><span class="ticket-id">INC0010043</span><span class="ticket-title">Shared mailbox missing in Outlook</span></span>
-            <span class="ticket-side"><span class="chip chip-state" data-state="0">Open</span><button class="mini" type="button" hidden>Start work</button></span>
-          </div>
-          <p class="ticket-fix" hidden>Re-added the mailbox permission and let Outlook sync.</p>
-        </li>
-        <li class="ticket">
-          <div class="ticket-main">
-            <span class="ticket-text"><span class="ticket-id">INC0010044</span><span class="ticket-title">New starter needs a laptop by Monday</span></span>
-            <span class="ticket-side"><span class="chip chip-state" data-state="0">Open</span><button class="mini" type="button" hidden>Start work</button></span>
-          </div>
-          <p class="ticket-fix" hidden>Built from the standard image, enrolled in Intune and handed over on Friday.</p>
-        </li>
-      </ul>
-      <div class="queue-foot">
-        <p class="queue-hint">Illustrative tickets. Press a button to work one.</p>
-        <p class="queue-done" hidden>Queue clear. <a href="{{ '/contact/' | relative_url }}">Want me on yours?</a></p>
-      </div>
-    </div>
-  </div>
-</section>
 
 {%- if site.posts.size > 0 %}
 <section class="section">

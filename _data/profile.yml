@@ -1,5 +1,7 @@
 # Edit these details; they appear on the Home, About, Resume and Contact pages.
 location: Singapore
+photo: /assets/img/sam.jpg
+photo_alt: Photo of Sam Onn
 availability: Available for IT support and operations roles
 bio: >-
   I'm an IT support and end user services professional based in Singapore, with more than ten years across desktop support, service desks and IT operations. I like getting people back to work quickly, and setting devices up so that fewer things break in the first place. Outside work I build small web tools with AI assistance and write about what I learn.

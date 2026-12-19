@@ -42,46 +42,6 @@
     btn.addEventListener('click', function () { window.print(); });
   });
 
-  /* Service desk queue */
-  var queue = $('[data-queue]');
-  if (queue) {
-    var labels = ['Open', 'In progress', 'Resolved'];
-    var actions = ['Start work', 'Resolve', 'Reopen'];
-    var tickets = $$('.ticket', queue);
-    var count = $('.queue-count', queue);
-    var bar = $('.queue-bar span', queue);
-    var done = $('.queue-done', queue);
-    var hint = $('.queue-hint', queue);
-    var render = function () {
-      var resolved = 0;
-      tickets.forEach(function (t) {
-        var s = Number(t.getAttribute('data-state'));
-        if (s === 2) { resolved++; }
-        var chip = $('.chip', t);
-        chip.textContent = labels[s];
-        chip.setAttribute('data-state', s);
-        var btn = $('.mini', t);
-        btn.textContent = actions[s];
-        btn.setAttribute('aria-label', actions[s] + ': ' + $('.ticket-title', t).textContent);
-        $('.ticket-fix', t).hidden = (s !== 2);
-      });
-      count.textContent = resolved + ' of ' + tickets.length + ' resolved';
-      bar.style.width = (resolved / tickets.length * 100) + '%';
-      done.hidden = (resolved !== tickets.length);
-      if (hint) { hint.hidden = (resolved === tickets.length); }
-    };
-    tickets.forEach(function (t) {
-      t.setAttribute('data-state', 0);
-      var btn = $('.mini', t);
-      btn.hidden = false;
-      btn.addEventListener('click', function () {
-        t.setAttribute('data-state', (Number(t.getAttribute('data-state')) + 1) % 3);
-        render();
-      });
-    });
-    render();
-  }
-
   /* Filters and search (Projects and Writing) */
   $$('[data-filterable]').forEach(function (area) {
     var controls = $('.controls', area);
