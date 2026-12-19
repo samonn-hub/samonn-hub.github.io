@@ -1,0 +1,22 @@
+# Edit these details; they appear on the Home, About, Resume and Contact pages.
+location: Singapore
+availability: Available for IT support and operations roles
+bio: >-
+  I'm an IT support and end user services professional based in Singapore, with more than ten years across desktop support, service desks and IT operations. I like getting people back to work quickly, and setting devices up so that fewer things break in the first place. Outside work I build small web tools with AI assistance and write about what I learn.
+stack:
+  - Microsoft 365
+  - Azure AD
+  - Active Directory
+  - Intune
+  - SCCM
+  - VMware AirWatch
+  - ServiceNow
+  - ITIL Foundation
+  - CompTIA A+
+education:
+  - school: University College Dublin
+    detail: Bachelor of Business (Digital Business)
+    year: "2021"
+  - school: Kaplan
+    detail: Diploma in IT
+    year: ""

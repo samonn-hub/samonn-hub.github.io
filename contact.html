@@ -1,0 +1,32 @@
+---
+layout: default
+title: Contact
+permalink: /contact/
+description: Contact Sam Onn about IT support and operations roles or freelance work.
+---
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">Contact</p>
+    <h1 class="page-title">Let's talk.</h1>
+    <p class="page-lede">I'm open to full-time IT support and operations roles, and to selected freelance work such as IT support and small web tools.</p>
+  </div>
+</section>
+
+<div class="wrap section-pad">
+  <div class="rows contact-rows">
+    {%- if site.email and site.email != "" %}
+    <div class="row">
+      <h3>Email</h3>
+      <p><a href="mailto:{{ site.email }}">{{ site.email }}</a> <button class="copy-chip" type="button" data-copy="{{ site.email }}" aria-label="Copy email address"><span class="copy-label">Copy</span></button></p>
+    </div>
+    {%- endif %}
+    <div class="row">
+      <h3>LinkedIn</h3>
+      <p><a href="{{ site.linkedin }}" rel="me noopener">linkedin.com/in/samonn</a></p>
+    </div>
+    <div class="row">
+      <h3>Location</h3>
+      <p>{{ site.data.profile.location }}</p>
+    </div>
+  </div>
+</div>

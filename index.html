@@ -4,14 +4,74 @@ description: Sam Onn is an IT support and end user services professional in Sing
 ---
 <section class="hero">
   <div class="wrap hero-grid">
-    <div>
+    <div class="hero-copy">
+      <p class="eyebrow">IT Support &amp; Operations</p>
       <h1 class="hero-title">I keep people and their devices working.</h1>
-      <p class="hero-lede">I'm an IT support and end user services professional in Singapore with 10+ years across desktop support, service desk and IT operations. I also build small web tools with AI.</p>
-      <p class="status"><span class="status-dot" aria-hidden="true"></span>Open to full-time IT support and operations roles, and selected freelance work.</p>
+      <p class="hero-lede">I'm Sam Onn, an IT support and end user services professional in Singapore with 10+ years across desktop support, service desk and IT operations. I also build small web tools with AI and write about what I learn.</p>
       <p class="actions">
-        <a class="button" href="{{ '/projects/' | relative_url }}">See my projects</a>
-        <a class="button button-quiet" href="{{ '/contact/' | relative_url }}">Contact me</a>
+        <a class="btn btn-primary" href="{{ '/projects/' | relative_url }}">View Projects</a>
+        {%- if site.posts.size > 0 %}
+        <a class="btn btn-soft" href="{{ '/writing/' | relative_url }}">Read the Blog</a>
+        {%- endif %}
+        {%- if site.email and site.email != "" %}
+        <button class="copy-chip" type="button" data-copy="{{ site.email }}" aria-label="Copy email address {{ site.email }}">
+          <span class="copy-label">{{ site.email }}</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg>
+        </button>
+        {%- endif %}
       </p>
+    </div>
+
+    <figure class="frame hero-frame">
+      <span class="frame-label">01 // PROFILE</span>
+      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+      <img src="{{ '/assets/img/avatar.svg' | relative_url }}" alt="Illustrated avatar of Sam Onn" width="400" height="400">
+    </figure>
+  </div>
+
+  <div class="wrap hero-foot">
+    <p class="avail"><span class="dot" aria-hidden="true"></span>{{ site.data.profile.availability }}, based in {{ site.data.profile.location }}</p>
+    <ul class="strip">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4 4 0 010-8 5 5 0 019.6-1A4.5 4.5 0 0117 18H7z"/></svg>Microsoft 365</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>Intune and SCCM</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="3.5"/><path d="M10.5 12.5L20 3M16 7l3 3"/></svg>Azure AD and AD</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9.5 14l2 2 3.5-4"/></svg>ServiceNow</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>ITIL and CompTIA A+</li>
+    </ul>
+  </div>
+</section>
+
+{%- assign featured = site.data.projects | where: "featured", true %}
+{%- if featured.size > 0 %}
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Selected Works</p>
+        <h2 class="h2">Tools built from real problems</h2>
+      </div>
+      <a class="more" href="{{ '/projects/' | relative_url }}">All projects</a>
+    </div>
+    <div class="pgrid">
+      {%- for project in featured limit: 2 %}
+      {% include project-card.html project=project index=forloop.index %}
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+<section class="section section-panel">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">On the Service Desk</p>
+      <h2 class="h2">What a good day looks like</h2>
+      <p>Behind every ticket is someone who needs to get back to work. My job is to fix the problem fast, explain it clearly, and set things up so it doesn't come back.</p>
+      <ul class="checks">
+        <li><strong>End user support.</strong> Desktop and service desk support, with devices managed through Intune, SCCM and VMware AirWatch.</li>
+        <li><strong>IT operations.</strong> Accounts and access in Azure AD and Active Directory, and ITIL-aligned ticket handling in ServiceNow.</li>
+        <li><strong>Network help.</strong> Hands-on support for network teams during outages and firewall upgrades.</li>
+      </ul>
     </div>
 
     <div class="queue" data-queue>
@@ -24,28 +84,28 @@ description: Sam Onn is an IT support and end user services professional in Sing
         <li class="ticket">
           <div class="ticket-main">
             <span class="ticket-text"><span class="ticket-id">INC0010041</span><span class="ticket-title">Laptop won't connect to office Wi-Fi</span></span>
-            <span class="ticket-side"><span class="chip" data-state="0">Open</span><button class="mini" type="button" hidden>Start work</button></span>
+            <span class="ticket-side"><span class="chip chip-state" data-state="0">Open</span><button class="mini" type="button" hidden>Start work</button></span>
           </div>
           <p class="ticket-fix" hidden>Removed the old network profile and re-joined. Back online in minutes.</p>
         </li>
         <li class="ticket">
           <div class="ticket-main">
             <span class="ticket-text"><span class="ticket-id">INC0010042</span><span class="ticket-title">Locked out after a password reset</span></span>
-            <span class="ticket-side"><span class="chip" data-state="0">Open</span><button class="mini" type="button" hidden>Start work</button></span>
+            <span class="ticket-side"><span class="chip chip-state" data-state="0">Open</span><button class="mini" type="button" hidden>Start work</button></span>
           </div>
           <p class="ticket-fix" hidden>Cleared the saved old credentials, then signed in with the new password.</p>
         </li>
         <li class="ticket">
           <div class="ticket-main">
             <span class="ticket-text"><span class="ticket-id">INC0010043</span><span class="ticket-title">Shared mailbox missing in Outlook</span></span>
-            <span class="ticket-side"><span class="chip" data-state="0">Open</span><button class="mini" type="button" hidden>Start work</button></span>
+            <span class="ticket-side"><span class="chip chip-state" data-state="0">Open</span><button class="mini" type="button" hidden>Start work</button></span>
           </div>
           <p class="ticket-fix" hidden>Re-added the mailbox permission and let Outlook sync.</p>
         </li>
         <li class="ticket">
           <div class="ticket-main">
             <span class="ticket-text"><span class="ticket-id">INC0010044</span><span class="ticket-title">New starter needs a laptop by Monday</span></span>
-            <span class="ticket-side"><span class="chip" data-state="0">Open</span><button class="mini" type="button" hidden>Start work</button></span>
+            <span class="ticket-side"><span class="chip chip-state" data-state="0">Open</span><button class="mini" type="button" hidden>Start work</button></span>
           </div>
           <p class="ticket-fix" hidden>Built from the standard image, enrolled in Intune and handed over on Friday.</p>
         </li>
@@ -58,64 +118,31 @@ description: Sam Onn is an IT support and end user services professional in Sing
   </div>
 </section>
 
-<section class="band">
-  <div class="wrap">
-    <h2 class="section-title">What I do</h2>
-    <div class="pillars">
-      <div class="pillar">
-        <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>
-        <h3>End user support</h3>
-        <p>Desktop and service desk support that gets people working again quickly, with devices managed through Intune, SCCM and VMware AirWatch.</p>
-      </div>
-      <div class="pillar">
-        <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
-        <h3>IT operations</h3>
-        <p>Accounts and access in Azure AD and Active Directory, ITIL-aligned ticket handling in ServiceNow, and hands-on support for network teams during outages and firewall upgrades.</p>
-      </div>
-      <div class="pillar">
-        <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg>
-        <h3>Practical web tools</h3>
-        <p>Small web apps built with AI to solve everyday problems, starting with tools for Singapore taxi and private hire drivers.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-{%- assign featured = site.data.projects | where: "featured", true %}
-{%- if featured.size > 0 %}
-<section class="section">
-  <div class="wrap">
-    <h2 class="section-title">Selected projects</h2>
-    <div class="cards">
-      {%- for project in featured %}
-      {% include project-card.html project=project %}
-      {%- endfor %}
-    </div>
-    <p class="section-more"><a href="{{ '/projects/' | relative_url }}">All projects</a></p>
-  </div>
-</section>
-{%- endif %}
-
 {%- if site.posts.size > 0 %}
 <section class="section">
   <div class="wrap">
-    <h2 class="section-title">Latest writing</h2>
-    <div class="cards">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Writing &amp; Notes</p>
+        <h2 class="h2">Latest from the blog</h2>
+      </div>
+      <a class="more" href="{{ '/writing/' | relative_url }}">All writing</a>
+    </div>
+    <div class="plist">
       {%- for post in site.posts limit: 3 %}
-      {% include post-card.html post=post %}
+      {% include post-row.html post=post %}
       {%- endfor %}
     </div>
-    <p class="section-more"><a href="{{ '/writing/' | relative_url }}">All writing</a></p>
   </div>
 </section>
 {%- endif %}
 
-<section class="band">
+<section class="section section-panel">
   <div class="wrap cta">
     <div>
-      <h2>Need IT support, or a small tool built?</h2>
-      <p>I'm open to full-time roles and selected freelance work. LinkedIn is the quickest way to reach me.</p>
+      <h2 class="h2">Hiring for IT support, or need a small tool built?</h2>
+      <p>I'm open to full-time roles and selected freelance work. Say hello.</p>
     </div>
-    <a class="button button-light" href="{{ '/contact/' | relative_url }}">Get in touch</a>
+    <a class="btn btn-primary" href="{{ '/contact/' | relative_url }}">Get in Touch</a>
   </div>
 </section>

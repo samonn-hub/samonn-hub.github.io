@@ -1,0 +1,30 @@
+---
+layout: default
+title: Projects
+permalink: /projects/
+description: Small web tools by Sam Onn, including tools for Singapore taxi and private hire drivers.
+---
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">Selected Works</p>
+    <h1 class="page-title">Small tools that solve everyday problems.</h1>
+    <p class="page-lede">A showcase of practical web tools, built with AI and tested on real problems.</p>
+  </div>
+</section>
+
+<div class="wrap section-pad" data-filterable>
+  {%- assign cats = site.data.projects | map: "category" | uniq %}
+  <div class="controls" hidden>
+    <div class="pills">
+      <button class="filter" type="button" data-filter="all" aria-pressed="true">All Projects ({{ site.data.projects.size }})</button>
+      {%- for c in cats %}
+      <button class="filter" type="button" data-filter="{{ c | slugify }}" aria-pressed="false">{{ c }}</button>
+      {%- endfor %}
+    </div>
+  </div>
+  <div class="pgrid">
+    {%- for project in site.data.projects %}
+    {% include project-card.html project=project index=forloop.index %}
+    {%- endfor %}
+  </div>
+</div>

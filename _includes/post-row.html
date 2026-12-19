@@ -1,0 +1,14 @@
+{%- assign cat = include.post.categories | first -%}
+{%- capture excerpt -%}{{ include.post.excerpt | strip_html | strip_newlines | truncatewords: 26 }}{%- endcapture -%}
+{%- capture haystack -%}{{ include.post.title }} {{ excerpt }} {{ include.post.categories | join: " " }}{%- endcapture -%}
+<article class="prow item" data-category="{{ cat | default: 'other' | slugify }}" data-text="{{ haystack | downcase | escape }}">
+  <div class="prow-main">
+    <h3 class="prow-title"><a href="{{ include.post.url | relative_url }}">{{ include.post.title }}</a></h3>
+    <p class="prow-excerpt">{{ excerpt }}</p>
+  </div>
+  <p class="prow-meta">
+    <span>{{ include.post.date | date: "%b %-d, %Y" }}</span>
+    <span>{{ include.post.content | number_of_words | divided_by: 200 | plus: 1 }} min read</span>
+    {%- if cat %}<span class="chip">{{ cat }}</span>{% endif %}
+  </p>
+</article>

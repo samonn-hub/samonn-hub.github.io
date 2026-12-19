@@ -1,0 +1,43 @@
+---
+layout: default
+title: Writing
+permalink: /writing/
+description: Tutorials and notes on IT support, practical web tools and building with AI.
+---
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">Writing &amp; Notes</p>
+    <h1 class="page-title">Writing</h1>
+    <p class="page-lede">Tutorials and notes on IT support, practical web tools and building with AI.</p>
+  </div>
+</section>
+
+{%- if site.posts.size > 0 %}
+<div class="wrap section-pad" data-filterable>
+  <div class="controls" hidden>
+    <label class="search">
+      <span class="sr-only">Search articles</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+      <input type="search" placeholder="Search articles, tags, or topics...">
+    </label>
+    {%- if site.categories.size > 1 %}
+    <div class="pills">
+      <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
+      {%- for category in site.categories %}
+      <button class="filter" type="button" data-filter="{{ category[0] | slugify }}" aria-pressed="false">{{ category[0] }}</button>
+      {%- endfor %}
+    </div>
+    {%- endif %}
+  </div>
+  <div class="plist">
+    {%- for post in site.posts %}
+    {% include post-row.html post=post %}
+    {%- endfor %}
+  </div>
+  <p class="no-results" hidden>No matching articles.</p>
+</div>
+{%- else %}
+<div class="wrap section-pad">
+  <p>Nothing published yet. Tutorials on IT support and building web tools will appear here.</p>
+</div>
+{%- endif %}

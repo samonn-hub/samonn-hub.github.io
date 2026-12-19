@@ -1,9 +1,21 @@
 # Each entry becomes a card on the Projects page.
-# Set live: true once the tool is published at its url.
-# Set featured: true to also show it on the home page.
+# live: true makes the title a link. featured: true shows it on the home page.
+# cover: grid, rings or bars. cover_label: short text shown on the thumbnail.
 - title: Taxi budget tracker
-  group: Driver tools
-  summary: A simple tracker that helps Singapore taxi and private hire drivers keep an eye on their budget, built to work on a phone.
+  category: Driver tools
+  summary: "A simple tracker that helps Singapore taxi and private hire drivers keep an eye on their budget, built to work on a phone."
+  tags: [JavaScript, Mobile-first, AI-built]
   url: /taxibudget/
   live: false
   featured: true
+  cover: rings
+  cover_label: "S$"
+- title: samonn.com
+  category: Web
+  summary: "This website: a portfolio, resume and blog built with Jekyll, hosted free on GitHub Pages with a custom domain."
+  tags: [Jekyll, GitHub Pages, Liquid]
+  url: https://github.com/samonn-hub/samonn-hub.github.io
+  live: true
+  featured: true
+  cover: grid
+  cover_label: "</>"

@@ -1,15 +1,31 @@
-{%- assign pattern = include.project.cover | default: "grid" -%}
-{%- assign label = include.project.cover_label -%}
-{%- unless label -%}{%- assign label = include.project.title | slice: 0, 1 -%}{%- endunless -%}
-<article class="card">
-  <div class="cover cover-{{ pattern }}" aria-hidden="true"><span class="cover-label">{{ label }}</span></div>
-  <h3 class="card-title">
-    {%- if include.project.live -%}
-    <a href="{{ include.project.url | relative_url }}">{{ include.project.title }}</a>
-    {%- else -%}
-    {{ include.project.title }}
-    {%- endif -%}
-  </h3>
-  <p>{{ include.project.summary }}</p>
-  <p class="card-foot">{% if include.project.live %}Open the tool{% else %}In progress. Coming soon.{% endif %}</p>
+{%- assign p = include.project -%}
+{%- assign num = include.index | prepend: "0" | slice: -2, 2 -%}
+{%- assign pattern = p.cover | default: "grid" -%}
+{%- assign label = p.cover_label -%}
+{%- unless label -%}{%- assign label = p.title | slice: 0, 1 -%}{%- endunless -%}
+<article class="pcard item" data-category="{{ p.category | slugify }}">
+  <div class="pcard-body">
+    <p class="pcard-kicker">{{ num }} / {{ p.category }}</p>
+    <h3 class="pcard-title">
+      {%- if p.live -%}
+        {%- if p.url contains "://" -%}
+        <a href="{{ p.url }}" rel="noopener">{{ p.title }}</a>
+        {%- else -%}
+        <a href="{{ p.url | relative_url }}">{{ p.title }}</a>
+        {%- endif -%}
+      {%- else -%}
+      {{ p.title }}
+      {%- endif -%}
+    </h3>
+    <p class="pcard-summary">{{ p.summary }}</p>
+    {%- if p.tags %}
+    <ul class="tags">
+      {%- for t in p.tags %}<li>{{ t }}</li>{% endfor %}
+    </ul>
+    {%- endif %}
+    {%- unless p.live %}
+    <p class="pcard-status">In progress. Coming soon.</p>
+    {%- endunless %}
+  </div>
+  <div class="pcard-thumb cover-{{ pattern }}" aria-hidden="true"><span>{{ label }}</span></div>
 </article>
