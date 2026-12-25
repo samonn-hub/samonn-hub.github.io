@@ -16,7 +16,7 @@ layout: default
     </nav>
     <h1 class="post-title">{{ page.title }}</h1>
     <div class="post-meta">
-      <img class="post-avatar" src="{{ site.data.profile.photo | relative_url }}" alt="" width="28" height="28">
+      <img class="post-avatar" src="{{ site.data.profile.avatar | relative_url }}" alt="" width="28" height="28">
       <span>{{ site.title }}</span>
       <span class="sep" aria-hidden="true"></span>
       <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>

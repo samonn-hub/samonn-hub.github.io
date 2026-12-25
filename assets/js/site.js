@@ -36,12 +36,6 @@
     });
   });
 
-  /* Print button on the resume */
-  $$('[data-print]').forEach(function (btn) {
-    btn.hidden = false;
-    btn.addEventListener('click', function () { window.print(); });
-  });
-
   /* Filters and search (Projects and Writing) */
   $$('[data-filterable]').forEach(function (area) {
     var controls = $('.controls', area);

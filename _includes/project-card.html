@@ -4,6 +4,11 @@
 {%- assign label = p.cover_label -%}
 {%- unless label -%}{%- assign label = p.title | slice: 0, 1 -%}{%- endunless -%}
 <article class="pcard item" data-category="{{ p.category | slugify }}">
+  {%- if p.image %}
+  <div class="pcard-shot"><img src="{{ p.image | relative_url }}" alt="Screenshot of {{ p.title }}" loading="lazy"></div>
+  {%- else %}
+  <div class="pcard-thumb cover-{{ pattern }}" aria-hidden="true"><span>{{ label }}</span></div>
+  {%- endif %}
   <div class="pcard-body">
     <p class="pcard-kicker">{{ num }} / {{ p.category }}</p>
     <h3 class="pcard-title">
@@ -23,9 +28,11 @@
       {%- for t in p.tags %}<li>{{ t }}</li>{% endfor %}
     </ul>
     {%- endif %}
+    {%- if p.note %}
+    <p class="pcard-status">{{ p.note }}</p>
+    {%- endif %}
     {%- unless p.live %}
     <p class="pcard-status">In progress. Coming soon.</p>
     {%- endunless %}
   </div>
-  <div class="pcard-thumb cover-{{ pattern }}" aria-hidden="true"><span>{{ label }}</span></div>
 </article>

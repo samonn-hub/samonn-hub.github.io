@@ -1,24 +1,24 @@
-# Edit these details; they appear on the Home, About, Resume and Contact pages.
+# Edit these details; they appear on the Home, About and Contact pages.
 location: Singapore
-photo: /assets/img/sam.jpg
-photo_alt: Photo of Sam Onn
-availability: Available for IT support and operations roles
+photo: /assets/img/profile.jpg
+photo_alt: Sam Onn smiling in a glowing tunnel of lights
+avatar: /assets/img/avatar.jpg
+availability: Building useful apps with AI
 bio: >-
-  I'm an IT support and end user services professional based in Singapore, with more than ten years across desktop support, service desks and IT operations. I like getting people back to work quickly, and setting devices up so that fewer things break in the first place. Outside work I build small web tools with AI assistance and write about what I learn.
+  I'm Sam Onn, based in Singapore. I spent more than ten years in IT support and operations, helping people and keeping systems running. Today I build useful web apps with AI, and I'm rebuilding my digital presence and organising my digital life along the way. I share what I learn on this site.
 stack:
-  - Microsoft 365
-  - Azure AD
-  - Active Directory
-  - Intune
-  - SCCM
-  - VMware AirWatch
-  - ServiceNow
-  - ITIL Foundation
-  - CompTIA A+
-education:
-  - school: University College Dublin
-    detail: Bachelor of Business (Digital Business)
-    year: "2021"
-  - school: Kaplan
-    detail: Diploma in IT
-    year: ""
+  - AI-assisted development
+  - Django
+  - Python
+  - Jekyll
+  - GitHub
+  - Linux VPS
+  - Git
+  - SEO
+focus:
+  - title: Useful apps
+    text: Practical web apps that solve real problems, built with AI and shipped for real people to use.
+  - title: A cleaner digital life
+    text: Organising files, accounts and profiles into one tidy, secure system, and moving more of life online.
+  - title: Learning in public
+    text: Sharing what works, what doesn't, and what I learn along the way.

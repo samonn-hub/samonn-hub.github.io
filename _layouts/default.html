@@ -10,7 +10,12 @@
   {%- else -%}
     {%- assign full_title = site.title -%}
   {%- endif -%}
-  {%- assign desc = page.description | default: site.description -%}
+  {%- assign desc = page.description -%}
+  {%- if desc == nil and page.layout == 'post' -%}
+    {%- assign desc = page.excerpt | strip_html | strip_newlines | truncate: 155 -%}
+  {%- endif -%}
+  {%- assign desc = desc | default: site.description -%}
+  {%- assign share_image = page.image | default: '/assets/img/og-image.jpg' | absolute_url -%}
   <title>{{ full_title | escape }}</title>
   <meta name="description" content="{{ desc | escape }}">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
@@ -19,7 +24,14 @@
   <meta property="og:title" content="{{ full_title | escape }}">
   <meta property="og:description" content="{{ desc | escape }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="{{ share_image }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ full_title | escape }}">
+  <meta name="twitter:description" content="{{ desc | escape }}">
+  <meta name="twitter:image" content="{{ share_image }}">
+  <meta name="author" content="{{ site.title | escape }}">
   <meta name="theme-color" content="#faf9f5">
   <script>(function(){try{var t=localStorage.getItem('theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/favicon.svg' | relative_url }}">
@@ -29,6 +41,21 @@
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
   <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
   {% feed_meta %}
+  {%- if page.url == "/" %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "{{ site.title }}",
+    "url": "{{ '/' | absolute_url }}",
+    "image": "{{ site.data.profile.photo | absolute_url }}",
+    "jobTitle": "Builder of useful web apps",
+    "description": "{{ site.description | escape }}",
+    "address": { "@type": "PostalAddress", "addressCountry": "SG" },
+    "sameAs": ["{{ site.linkedin }}"]
+  }
+  </script>
+  {%- endif %}
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>

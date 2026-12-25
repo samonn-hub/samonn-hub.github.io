@@ -2,7 +2,7 @@
 layout: default
 title: About
 permalink: /about/
-description: About Sam Onn, an IT support and end user services professional in Singapore.
+description: About Sam Onn, who builds useful web apps with AI from Singapore.
 ---
 <div class="wrap about">
   <aside class="about-side">
@@ -17,6 +17,7 @@ description: About Sam Onn, an IT support and end user services professional in 
     <h2 class="side-title">Elsewhere</h2>
     <ul class="elsewhere">
       <li><a href="{{ site.linkedin }}" rel="me noopener">LinkedIn</a></li>
+      <li><a href="https://4daimbot.com" rel="noopener">4DAIMBOT</a></li>
       {%- if site.email and site.email != "" %}
       <li><a href="mailto:{{ site.email }}">Email</a></li>
       {%- endif %}
@@ -30,27 +31,26 @@ description: About Sam Onn, an IT support and end user services professional in 
   </aside>
 
   <div class="about-main">
-    <h1 class="about-title">Experience &amp; Track Record</h1>
+    <h1 class="about-title">My Journey</h1>
     <div class="xp-list">
-      {%- for job in site.data.experience %}
+      {%- for step in site.data.journey %}
       <article class="xp">
-        <div class="xp-mark" aria-hidden="true">{{ job.company | slice: 0, 1 }}</div>
+        <div class="xp-mark" aria-hidden="true">{{ step.mark }}</div>
         <div>
-          <h2 class="xp-title">{{ job.role }} <span aria-hidden="true">&bull;</span> {{ job.company }}</h2>
-          <p class="xp-period">{{ job.period }}</p>
-          <p class="xp-summary">{{ job.summary }}</p>
+          <h2 class="xp-title">{{ step.title }} <span aria-hidden="true">&bull;</span> {{ step.tag }}</h2>
+          <p class="xp-summary">{{ step.summary }}</p>
         </div>
       </article>
       {%- endfor %}
     </div>
-    <p class="about-note">The full history, with endorsements, is on <a href="{{ site.linkedin }}" rel="me noopener">LinkedIn</a>. A printable version is on the <a href="{{ '/resume/' | relative_url }}">resume page</a>.</p>
+    <p class="about-note">My first blog posts will tell this story in more detail. You can also find me on <a href="{{ site.linkedin }}" rel="me noopener">LinkedIn</a>.</p>
 
-    <h2 class="h3">Education</h2>
+    <h2 class="h3">What I'm focused on</h2>
     <div class="rows">
-      {%- for e in site.data.profile.education %}
+      {%- for f in site.data.profile.focus %}
       <div class="row">
-        <h3>{{ e.school }}</h3>
-        <p>{{ e.detail }}{% if e.year != "" %}, {{ e.year }}{% endif %}</p>
+        <h3>{{ f.title }}</h3>
+        <p>{{ f.text }}</p>
       </div>
       {%- endfor %}
     </div>

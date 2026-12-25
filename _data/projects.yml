@@ -1,21 +1,25 @@
 # Each entry becomes a card on the Projects page.
 # live: true makes the title a link. featured: true shows it on the home page.
-# cover: grid, rings or bars. cover_label: short text shown on the thumbnail.
-- title: Taxi budget tracker
-  category: Driver tools
-  summary: "A simple tracker that helps Singapore taxi and private hire drivers keep an eye on their budget, built to work on a phone."
-  tags: [JavaScript, Mobile-first, AI-built]
-  url: /taxibudget/
-  live: false
-  featured: true
-  cover: rings
-  cover_label: "S$"
-- title: samonn.com
-  category: Web
-  summary: "This website: a portfolio, resume and blog built with Jekyll, hosted free on GitHub Pages with a custom domain."
-  tags: [Jekyll, GitHub Pages, Liquid]
-  url: https://github.com/samonn-hub/samonn-hub.github.io
+# image: a screenshot of the site (2:1 shape works best). If there is no image,
+# the card shows a patterned cover instead. cover: grid, rings or bars.
+- title: 4DAIMBOT
+  category: Web app
+  summary: "A statistics site for Singapore Pools 4D results, with charts, number pages, hot and cold numbers and a friendly prediction game for members."
+  note: For information and entertainment only. Draw results are random.
+  tags: [Django, Python, Data charts, VPS hosting]
+  url: https://4daimbot.com
   live: true
   featured: true
+  image: /assets/img/projects/4daimbot.jpg
+  cover: bars
+  cover_label: "4D"
+- title: samonn.com
+  category: Website
+  summary: "This website: a portfolio and blog built with Jekyll, hosted free on GitHub Pages with a custom domain."
+  tags: [Jekyll, GitHub Pages, Liquid]
+  url: /about/
+  live: true
+  featured: true
+  image: /assets/img/projects/samonn.jpg
   cover: grid
   cover_label: "</>"

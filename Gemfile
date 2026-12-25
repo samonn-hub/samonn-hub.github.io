@@ -41,3 +41,5 @@ gem "base64", ">= 0.3.0"
 gem "logger", ">= 1.7"
 
 gem "webrick", ">= 1.9"
+
+gem "jekyll-sitemap", ">= 1.4"
