@@ -77,44 +77,6 @@
     });
   }
 
-  /* Home tiles: drag them around the avatar */
-  var stage = $('.stage');
-  if (stage) {
-    $$('.tile').forEach(function (t) {
-      var sx, sy, ox, oy, pid, down = false, moved = false;
-      t.addEventListener('pointerdown', function (e) {
-        if (e.button !== undefined && e.button !== 0) { return; }
-        var sr = stage.getBoundingClientRect(), tr = t.getBoundingClientRect();
-        down = true; moved = false; pid = e.pointerId;
-        sx = e.clientX; sy = e.clientY;
-        ox = tr.left + tr.width / 2 - sr.left; oy = tr.top + tr.height / 2 - sr.top;
-        try { t.setPointerCapture(pid); } catch (err) {}
-      });
-      t.addEventListener('pointermove', function (e) {
-        if (!down) { return; }
-        var dx = e.clientX - sx, dy = e.clientY - sy;
-        if (!moved && Math.abs(dx) + Math.abs(dy) < 6) { return; }
-        moved = true;
-        t.classList.add('is-dragging');
-        var sr = stage.getBoundingClientRect();
-        var x = Math.min(sr.width - 36, Math.max(36, ox + dx));
-        var y = Math.min(sr.height - 46, Math.max(46, oy + dy));
-        t.style.left = (x / sr.width * 100).toFixed(2) + '%';
-        t.style.top = (y / sr.height * 100).toFixed(2) + '%';
-      });
-      var end = function () {
-        if (!down) { return; }
-        down = false;
-        t.classList.remove('is-dragging');
-        try { t.releasePointerCapture(pid); } catch (err) {}
-        if (moved) { t._moved = true; setTimeout(function () { t._moved = false; }, 0); }
-      };
-      t.addEventListener('pointerup', end);
-      t.addEventListener('pointercancel', end);
-      t.addEventListener('click', function (e) { if (t._moved) { e.preventDefault(); e.stopPropagation(); } }, true);
-    });
-  }
-
   /* Background click: a small burst of falling digits */
   if (!reduce) {
     var cv = document.createElement('canvas');
@@ -154,7 +116,7 @@
       if (!drops.length) { cx.clearRect(0, 0, window.innerWidth, window.innerHeight); }
     };
     document.addEventListener('click', function (e) {
-      if (e.target.closest && e.target.closest('a, button, input, textarea, label, dialog, .pill, .chat, .sheet, .window, .tile, .skills')) { return; }
+      if (e.target.closest && e.target.closest('a, button, input, textarea, label, dialog, .pill, .chat, .sheet, .window, .dock, .skills')) { return; }
       var n = 9;
       for (var i = -n; i <= n; i++) {
         var dist = Math.abs(i) / n;

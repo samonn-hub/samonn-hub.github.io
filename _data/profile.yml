@@ -13,3 +13,10 @@ stack:
   - CompTIA A+
   - AI-assisted development
   - Python and Django
+education:
+  - detail: Bachelor of Business (Digital Business)
+    year: "2021"
+    school: University College Dublin
+  - detail: Diploma in IT
+    year: ""
+    school: Kaplan

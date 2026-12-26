@@ -3,14 +3,7 @@ layout: default
 description: Sam Onn is an IT support and end user services professional in Singapore, open to new roles. On the side, he builds useful apps with AI.
 ---
 <section class="stage">
-  <ul class="tiles" aria-label="Side projects. Drag them around.">
-    <li class="tile" style="--x: 14%; --y: 26%; --mx: 22%; --my: 19%; --d: 0s"><a href="{{ '/works/' | relative_url }}" draggable="false"><span class="tile-icon" style="background:#0d1236;color:#fbb73c">4D</span><span class="tile-label">4DAIMBOT</span></a></li>
-    <li class="tile" style="--x: 78%; --y: 22%; --mx: 78%; --my: 16%; --d: -1.6s"><a href="{{ '/works/' | relative_url }}" draggable="false"><span class="tile-icon" style="background:#111;color:#fff">S</span><span class="tile-label">samonn.com</span></a></li>
-    <li class="tile" style="--x: 82%; --y: 68%; --mx: 80%; --my: 74%; --d: -3.1s"><a href="{{ '/works/' | relative_url }}" draggable="false"><span class="tile-icon tile-soon">+</span><span class="tile-label">More soon</span></a></li>
-    {%- if site.posts.size > 0 %}
-    <li class="tile" style="--x: 16%; --y: 68%; --mx: 20%; --my: 74%; --d: -2.2s"><a href="{{ '/writing/' | relative_url }}" draggable="false"><span class="tile-icon" style="background:#4f46e5;color:#fff">W</span><span class="tile-label">Writing</span></a></li>
-    {%- endif %}
-  </ul>
+
 
   <div class="stage-center">
     <p class="bubble" data-bubble>welcome!</p>
@@ -18,5 +11,12 @@ description: Sam Onn is an IT support and end user services professional in Sing
       {% include avatar.html class="avatar-hero" %}
     </button>
     <h1 class="typed" data-type="Hello, my name is Sam. I am an IT support professional based in Singapore. On the side, I build useful apps with AI.">Hello, my name is Sam. I am an IT support professional based in Singapore. On the side, I build useful apps with AI.</h1>
+    <div class="dock-wrap">
+      <p class="dock-label">Side projects</p>
+      <ul class="dock" aria-label="Side projects">
+        <li><a class="dock-item" href="{{ '/works/' | relative_url }}"><span class="tile-icon" style="background:#0d1236;color:#fbb73c">4D</span><span class="tile-label">4DAIMBOT</span></a></li>
+        <li><a class="dock-item" href="{{ '/works/' | relative_url }}"><span class="tile-icon tile-soon">+</span><span class="tile-label">More soon</span></a></li>
+      </ul>
+    </div>
   </div>
 </section>

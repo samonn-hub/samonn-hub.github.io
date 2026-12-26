@@ -9,12 +9,22 @@ description: About Sam Onn, an IT support professional in Singapore with 10+ yea
 
   <div class="about-avatar">{% include avatar.html class="avatar-mid" %}</div>
 
-  <h2 class="label">My journey</h2>
+  <h2 class="label">My experience</h2>
   <ol class="journey">
-    {%- for step in site.data.journey %}
+    {%- for job in site.data.experience %}
     <li>
-      <strong>{{ step.title }} <span>({{ step.tag }})</span></strong>
-      <em>{{ step.summary }}</em>
+      <strong>{{ job.title }} <span>({{ job.period }})</span></strong>
+      <em>{{ job.note }}</em>
+    </li>
+    {%- endfor %}
+  </ol>
+
+  <h2 class="label">Education</h2>
+  <ol class="journey">
+    {%- for e in site.data.profile.education %}
+    <li>
+      <strong>{{ e.detail }}{% if e.year != "" %} <span>({{ e.year }})</span>{% endif %}</strong>
+      <em>{{ e.school }}</em>
     </li>
     {%- endfor %}
   </ol>

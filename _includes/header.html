@@ -1,13 +1,12 @@
 <header class="bar">
   <nav class="pill nav" aria-label="Main">
-    <a class="logo" href="{{ '/' | relative_url }}" aria-label="Sam Onn, home">sam<span>.o</span></a>
+    <a class="logo" href="{{ '/' | relative_url }}" aria-label="Sam Onn, home">sam<span>.onn</span></a>
     <a class="nav-link{% if page.url == '/' %} is-active{% endif %}" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Home</a>
     <a class="nav-link{% if page.url contains '/about/' %} is-active{% endif %}" href="{{ '/about/' | relative_url }}"{% if page.url contains '/about/' %} aria-current="page"{% endif %}>About</a>
     <a class="nav-link{% if page.url contains '/works/' %} is-active{% endif %}" href="{{ '/works/' | relative_url }}"{% if page.url contains '/works/' %} aria-current="page"{% endif %}>Works</a>
     {%- if site.posts.size > 0 %}
     <a class="nav-link{% if page.url contains '/writing/' %} is-active{% endif %}" href="{{ '/writing/' | relative_url }}"{% if page.url contains '/writing/' %} aria-current="page"{% endif %}>Writing</a>
     {%- endif %}
-    <a class="nav-link{% if page.url contains '/contact/' %} is-active{% endif %}" href="{{ '/contact/' | relative_url }}"{% if page.url contains '/contact/' %} aria-current="page"{% endif %}>Contact</a>
   </nav>
   <div class="bar-right">
     <span class="pill clock" data-clock>Singapore</span>
