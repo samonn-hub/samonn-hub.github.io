@@ -1,0 +1,7 @@
+{%- if site.email and site.email != "" -%}
+{%- assign parts = site.email | split: "@" -%}
+<span class="obf-email" data-user="{{ parts[0] }}" data-domain="{{ parts[1] }}"{% if include.label %} data-label="{{ include.label }}"{% endif %}{% if include.copy %} data-copy-btn{% endif %}>
+  {%- if include.reveal %}<button type="button" class="reveal btn btn-soft btn-sm">Show email address</button>{% endif -%}
+  <noscript>Please reach me on LinkedIn.</noscript>
+</span>
+{%- endif -%}

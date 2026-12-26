@@ -3,10 +3,8 @@ layout: default
 title: Page not found
 permalink: /404.html
 ---
-<section class="page-hero">
-  <div class="wrap">
-    <p class="eyebrow">404</p>
-    <h1 class="page-title">Page not found</h1>
-    <p class="page-lede">That address doesn't exist on this site. Go to the <a href="{{ '/' | relative_url }}">home page</a> or see my <a href="{{ '/projects/' | relative_url }}">projects</a>.</p>
-  </div>
+<section class="about">
+  <h1 class="statement">Hmm, that page doesn't exist.</h1>
+  <div class="about-avatar">{% include avatar.html class="avatar-mid" %}</div>
+  <p class="about-links"><a href="{{ '/' | relative_url }}">Go home</a><a href="{{ '/works/' | relative_url }}">See my works</a></p>
 </section>

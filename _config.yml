@@ -1,7 +1,7 @@
 # Site settings. Restart `bundle exec jekyll serve` after editing this file.
 title: Sam Onn
-tagline: Useful apps built with AI, from Singapore
-description: Sam Onn builds useful web apps with AI and shares what he learns. Based in Singapore, with 10+ years of IT experience.
+tagline: IT support professional in Singapore
+description: Sam Onn is an IT support and end user services professional in Singapore with 10+ years of experience, open to new roles. On the side, he builds useful apps with AI.
 url: "https://samonn.com"
 baseurl: ""
 

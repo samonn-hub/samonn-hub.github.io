@@ -2,60 +2,27 @@
 layout: default
 title: About
 permalink: /about/
-description: About Sam Onn, who builds useful web apps with AI from Singapore.
+description: About Sam Onn, an IT support professional in Singapore with 10+ years of experience, open to new roles.
 ---
-<div class="wrap about">
-  <aside class="about-side">
-    <figure class="photo-card">
-      <img src="{{ site.data.profile.photo | relative_url }}" alt="{{ site.data.profile.photo_alt }}" width="400" height="400">
-      <figcaption>Based in {{ site.data.profile.location }}</figcaption>
-    </figure>
+<section class="about">
+  <h1 class="statement">Hello, my name is Sam. I am an IT support professional with 10+ years of experience, open to new roles. On the side, I build useful apps with AI and share what I learn.</h1>
 
-    <h2 class="side-title">Biography</h2>
-    <p>{{ site.data.profile.bio }}</p>
+  <div class="about-avatar">{% include avatar.html class="avatar-mid" %}</div>
 
-    <h2 class="side-title">Elsewhere</h2>
-    <ul class="elsewhere">
-      <li><a href="{{ site.linkedin }}" rel="me noopener">LinkedIn</a></li>
-      <li><a href="https://4daimbot.com" rel="noopener">4DAIMBOT</a></li>
-      {%- if site.email and site.email != "" %}
-      <li><a href="mailto:{{ site.email }}">Email</a></li>
-      {%- endif %}
-      <li><a href="{{ '/feed.xml' | relative_url }}">RSS</a></li>
-    </ul>
+  <h2 class="label">My journey</h2>
+  <ol class="journey">
+    {%- for step in site.data.journey %}
+    <li>
+      <strong>{{ step.title }} <span>({{ step.tag }})</span></strong>
+      <em>{{ step.summary }}</em>
+    </li>
+    {%- endfor %}
+  </ol>
 
-    <h2 class="side-title">Key Stack</h2>
-    <ul class="tags">
-      {%- for s in site.data.profile.stack %}<li>{{ s }}</li>{% endfor %}
-    </ul>
-  </aside>
+  <h2 class="label">My skills</h2>
+  <ul class="skills">
+    {%- for s in site.data.profile.stack %}<li>{{ s }}</li>{% endfor %}
+  </ul>
 
-  <div class="about-main">
-    <h1 class="about-title">My Journey</h1>
-    <div class="xp-list">
-      {%- for step in site.data.journey %}
-      <article class="xp">
-        <div class="xp-mark" aria-hidden="true">{{ step.mark }}</div>
-        <div>
-          <h2 class="xp-title">{{ step.title }} <span aria-hidden="true">&bull;</span> {{ step.tag }}</h2>
-          <p class="xp-summary">{{ step.summary }}</p>
-        </div>
-      </article>
-      {%- endfor %}
-    </div>
-    <p class="about-note">My first blog posts will tell this story in more detail. You can also find me on <a href="{{ site.linkedin }}" rel="me noopener">LinkedIn</a>.</p>
-
-    <h2 class="h3">What I'm focused on</h2>
-    <div class="rows">
-      {%- for f in site.data.profile.focus %}
-      <div class="row">
-        <h3>{{ f.title }}</h3>
-        <p>{{ f.text }}</p>
-      </div>
-      {%- endfor %}
-    </div>
-
-    <h2 class="h3">Colophon</h2>
-    <p>This site is built with Jekyll, hosted on GitHub Pages, and designed and built with AI assistance. Typography is Playfair Display and Inter.</p>
-  </div>
-</div>
+  <p class="about-links"><a href="{{ site.linkedin }}" rel="me noopener">LinkedIn</a><a href="https://4daimbot.com" rel="noopener">4DAIMBOT</a><a href="{{ '/contact/' | relative_url }}">Say hello</a></p>
+</section>

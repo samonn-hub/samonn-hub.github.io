@@ -2,42 +2,22 @@
 layout: default
 title: Writing
 permalink: /writing/
-description: Notes from building useful apps with AI, and lessons from a decade in IT.
+description: Notes from a decade in IT, and from learning to build apps with AI.
 ---
-<section class="page-hero">
-  <div class="wrap">
-    <p class="eyebrow">Writing &amp; Notes</p>
-    <h1 class="page-title">Writing</h1>
-    <p class="page-lede">Notes from building useful apps with AI, and lessons from a decade in IT.</p>
-  </div>
-</section>
-
-{%- if site.posts.size > 0 %}
-<div class="wrap section-pad" data-filterable>
-  <div class="controls" hidden>
-    <label class="search">
-      <span class="sr-only">Search articles</span>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
-      <input type="search" placeholder="Search articles, tags, or topics...">
-    </label>
-    {%- if site.categories.size > 1 %}
-    <div class="pills">
-      <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
-      {%- for category in site.categories %}
-      <button class="filter" type="button" data-filter="{{ category[0] | slugify }}" aria-pressed="false">{{ category[0] }}</button>
-      {%- endfor %}
-    </div>
-    {%- endif %}
-  </div>
-  <div class="plist">
+<section class="sheet">
+  <h1 class="sheet-title">Writing</h1>
+  <p class="sheet-lede">Notes from a decade in IT, and from learning to build apps with AI.</p>
+  {%- if site.posts.size > 0 %}
+  <ul class="plist">
     {%- for post in site.posts %}
-    {% include post-row.html post=post %}
+    <li>
+      <a class="plink" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+      <span class="pmeta">{{ post.date | date: "%b %-d, %Y" }}</span>
+      <p class="pex">{{ post.excerpt | strip_html | strip_newlines | truncatewords: 26 }}</p>
+    </li>
     {%- endfor %}
-  </div>
-  <p class="no-results" hidden>No matching articles.</p>
-</div>
-{%- else %}
-<div class="wrap section-pad">
-  <p>Nothing published yet. Tutorials on IT support and building web tools will appear here.</p>
-</div>
-{%- endif %}
+  </ul>
+  {%- else %}
+  <p>Nothing published yet. My first posts are on their way.</p>
+  {%- endif %}
+</section>

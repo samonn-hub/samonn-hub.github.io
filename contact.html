@@ -2,31 +2,28 @@
 layout: default
 title: Contact
 permalink: /contact/
-description: Contact Sam Onn about useful apps, collaborations and selected projects.
+description: Contact Sam Onn about IT support roles, collaborations and projects.
 ---
-<section class="page-hero">
-  <div class="wrap">
-    <p class="eyebrow">Contact</p>
-    <h1 class="page-title">Let's talk.</h1>
-    <p class="page-lede">Have an idea for a useful app, or just want to say hello? I'm building in public and will take on a few selected projects once things settle.</p>
-  </div>
-</section>
+{%- assign parts = site.email | split: "@" -%}
+<section class="contact">
+  <h1 class="statement small">Get in touch with me!<br><span>I'm open to new roles, and happy to chat about projects.</span></h1>
 
-<div class="wrap section-pad">
-  <div class="rows contact-rows">
-    {%- if site.email and site.email != "" %}
-    <div class="row">
-      <h3>Email</h3>
-      <p><a href="mailto:{{ site.email }}">{{ site.email }}</a> <button class="copy-chip" type="button" data-copy="{{ site.email }}" aria-label="Copy email address"><span class="copy-label">Copy</span></button></p>
+  <div class="chat" data-chat data-u="{{ parts[0] }}" data-d="{{ parts[1] }}">
+    <div class="chat-head">
+      {% include avatar.html class="avatar-sm" %}
+      <span>Sam</span>
     </div>
-    {%- endif %}
-    <div class="row">
-      <h3>LinkedIn</h3>
-      <p><a href="{{ site.linkedin }}" rel="me noopener">linkedin.com/in/samonn</a></p>
+    <div class="msgs" aria-live="polite">
+      <p class="msg">Hey there!</p>
+      <p class="msg">Tell me about the role or idea, along with your email address.</p>
+      <p class="msg">Sending opens your email app with the message ready to go.</p>
     </div>
-    <div class="row">
-      <h3>Location</h3>
-      <p>{{ site.data.profile.location }}</p>
-    </div>
+    <form class="chat-form" data-chat-form>
+      <label class="sr-only" for="chat-input">Your message</label>
+      <textarea id="chat-input" rows="1" placeholder="Your message, including your email address" required></textarea>
+      <button type="submit" aria-label="Send message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+    </form>
   </div>
-</div>
+  <p class="chat-note">Prefer LinkedIn? <a href="{{ site.linkedin }}" rel="me noopener">Message me there</a>.</p>
+  <noscript><p class="chat-note">Please reach me on <a href="{{ site.linkedin }}">LinkedIn</a>.</p></noscript>
+</section>

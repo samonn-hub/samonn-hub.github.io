@@ -1,17 +1,13 @@
-# Shown as boxed cards on the About page, newest last. Edit freely.
+# Shown on the About page. Edit freely.
 - title: IT support and operations
   tag: 10+ years
-  mark: "1"
-  summary: Desktop support, service desk and IT operations. I kept people and their devices working, and learned what everyday users actually need from technology.
+  summary: Keeping people and their devices working.
 - title: Digital business degree
   tag: 2021
-  mark: "2"
-  summary: Bachelor of Business (Digital Business) at University College Dublin, after a Diploma in IT at Kaplan.
+  summary: Bachelor of Business (Digital Business), University College Dublin.
 - title: Learning to build with AI
   tag: Now
-  mark: "3"
-  summary: Building real web apps with AI assistance, from a personal site to a full data app with members, charts and sign-in.
+  summary: From a personal site to a full data app.
 - title: Rebuilding my digital presence
   tag: Now
-  mark: "4"
-  summary: Relaunching this site and my online profiles, and tidying my files and accounts into one organised system.
+  summary: A fresh site, tidier accounts, and writing it all up.

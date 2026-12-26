@@ -1,0 +1,60 @@
+---
+layout: default
+title: Works
+permalink: /works/
+description: Side projects built with AI by Sam Onn, an IT support professional in Singapore, including 4DAIMBOT.
+---
+<section class="works-page">
+  <h1 class="statement">Side projects, built with AI.</h1>
+  <div class="works">
+    {%- for p in site.data.projects %}
+    <button class="work" type="button" data-open="work-{{ forloop.index }}">
+      <span class="work-img"><img src="{{ p.image | relative_url }}" alt="Screenshot of {{ p.title }}" loading="lazy"></span>
+      <span class="work-title">{{ p.title }}</span>
+      <span class="work-cat">{{ p.category }}</span>
+    </button>
+    {%- endfor %}
+    <div class="work work-soon" aria-hidden="true">
+      <span class="work-img"><span>More soon</span></span>
+      <span class="work-title">Next app</span>
+      <span class="work-cat">In planning</span>
+    </div>
+  </div>
+</section>
+
+{%- for p in site.data.projects %}
+<dialog class="window" id="work-{{ forloop.index }}" aria-labelledby="work-{{ forloop.index }}-title">
+  <div class="window-bar">
+    <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+    <div class="tabs" role="tablist">
+      <button class="tab" type="button" role="tab" aria-selected="true" aria-controls="work-{{ forloop.index }}-a">Overview</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="work-{{ forloop.index }}-b">What I built</button>
+    </div>
+    <button class="win-close" type="button" aria-label="Close window">&times;</button>
+  </div>
+  <div class="window-body">
+    <section class="panel" id="work-{{ forloop.index }}-a" role="tabpanel">
+      <p class="kicker">{{ p.category }}</p>
+      <h2 id="work-{{ forloop.index }}-title">{{ p.title }}</h2>
+      <p>{{ p.overview }}</p>
+      <p class="meta"><span>Role</span> {{ p.role }} <span>Tools</span> {{ p.tools }}</p>
+      <p>
+        {%- if p.url contains "://" %}
+        <a class="btn-black" href="{{ p.url }}" rel="noopener">{{ p.url_label }}
+        {%- else %}
+        <a class="btn-black" href="{{ p.url | relative_url }}">{{ p.url_label }}
+        {%- endif %}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      </p>
+      <img class="shot" src="{{ p.image | relative_url }}" alt="" loading="lazy">
+    </section>
+    <section class="panel" id="work-{{ forloop.index }}-b" role="tabpanel" hidden>
+      <p class="kicker">{{ p.title }}</p>
+      <h2>What I built</h2>
+      <ul class="built">
+        {%- for item in p.built %}<li>{{ item }}</li>{% endfor %}
+      </ul>
+    </section>
+  </div>
+</dialog>
+{%- endfor %}

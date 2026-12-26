@@ -1,25 +1,30 @@
-# Each entry becomes a card on the Projects page.
-# live: true makes the title a link. featured: true shows it on the home page.
-# image: a screenshot of the site (2:1 shape works best). If there is no image,
-# the card shows a patterned cover instead. cover: grid, rings or bars.
+# Each entry becomes a card on the Works page and opens in a small window.
+# image: a screenshot (2:1 shape works best). url: where "Open site" goes.
 - title: 4DAIMBOT
   category: Web app
-  summary: "A statistics site for Singapore Pools 4D results, with charts, number pages, hot and cold numbers and a friendly prediction game for members."
-  note: For information and entertainment only. Draw results are random.
-  tags: [Django, Python, Data charts, VPS hosting]
-  url: https://4daimbot.com
-  live: true
-  featured: true
+  summary: Singapore Pools 4D results turned into statistics and charts.
   image: /assets/img/projects/4daimbot.jpg
-  cover: bars
-  cover_label: "4D"
+  url: https://4daimbot.com
+  url_label: Open 4daimbot.com
+  role: Builder
+  tools: Django, Python, charts
+  overview: 4DAIMBOT turns Singapore Pools 4D draw history into statistics anyone can explore, including number lookups, patterns, hot and cold numbers and charts. It is for information and entertainment only. Draws are random and nothing on the site predicts the next one.
+  built:
+    - A searchable archive of past 4D draws, stored since December 2023
+    - Statistics and charts for numbers and patterns
+    - Quests, a member dashboard and a friendly prediction game
+    - Hosting on a Linux VPS with HTTPS, a sitemap and search-engine basics
 - title: samonn.com
   category: Website
-  summary: "This website: a portfolio and blog built with Jekyll, hosted free on GitHub Pages with a custom domain."
-  tags: [Jekyll, GitHub Pages, Liquid]
-  url: /about/
-  live: true
-  featured: true
+  summary: This site, a minimalist portfolio and blog.
   image: /assets/img/projects/samonn.jpg
-  cover: grid
-  cover_label: "</>"
+  url: /about/
+  url_label: Read more about me
+  role: Designer and builder
+  tools: Jekyll, GitHub Pages, JavaScript
+  overview: My personal site, designed as a minimalist portfolio and blog. It is built with Jekyll and hosted free on GitHub Pages, with a custom domain and email on my own domain.
+  built:
+    - A custom design with an avatar whose eyes follow your cursor
+    - A blog with an RSS feed
+    - A custom domain with HTTPS
+    - Search-engine basics, including a sitemap, social previews and structured data
